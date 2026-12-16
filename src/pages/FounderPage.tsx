@@ -61,7 +61,7 @@ export const FounderPage: React.FC = () => {
           </div>
 
           <p>
-            Our Lead Educator is an accomplished educator, academic success consultant and founder of Re:kula, whose work is grounded in a conviction that every learner deserves the opportunity to realise their full academic potential. With eight years of experience spanning foundational learning to adult education, she brings a wealth of expertise in teaching, remedial education, academic development and university-level instruction and assessment.
+            Shawn Maluleke is an accomplished educator, academic success consultant and founder of Re:kula, whose work is grounded in a conviction that every learner deserves the opportunity to realise their full academic potential. With eight years of experience spanning foundational learning to adult education, she brings a wealth of expertise in teaching, remedial education, academic development and university-level instruction and assessment.
           </p>
 
           <p>
