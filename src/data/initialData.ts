@@ -3,7 +3,7 @@ import { Service, Testimonial, FAQItem, SiteSettings } from '../types';
 export const siteSettings: SiteSettings = {
   whatsappNumber: '+27674350849',
   phoneDisplay: '+27 67 435 0849',
-  displayEmail: 'shawn.kulanigt@gmail.com',
+  displayEmail: 'info@rekula.co.za',
   backupEmail: 'shawn.kulanigt@gmail.com',
   location: 'South Africa',
   yearsOfExperience: 8,
