@@ -72,7 +72,7 @@ export const Navbar: React.FC = () => {
               <button
                 key={item.tab}
                 onClick={() => handleNavClick(item.tab)}
-                className={`relative py-1.5 transition-colors duration-200 cursor-pointer ${
+                className={`nav-interactive-tab relative py-1.5 cursor-pointer ${
                   isActive
                     ? 'text-[#F5F1EA]'
                     : 'text-[#AAB6C5] hover:text-[#F5F1EA]'

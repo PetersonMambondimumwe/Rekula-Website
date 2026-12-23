@@ -2,6 +2,12 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { HowItWorksSection } from '../components/HowItWorksSection';
 
+const HERO_HEADLINE_LINES: { text: string; accent?: boolean }[][] = [
+  [{ text: 'Your' }, { text: 'Academic' }],
+  [{ text: 'Future' }, { text: 'in' }],
+  [{ text: 'Trusted', accent: true }, { text: 'Hands.' }],
+];
+
 export const HomePage: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
@@ -77,13 +83,27 @@ export const HomePage: React.FC = () => {
                 </span>
               </div>
 
-              {/* Oversized Serif Headline */}
-              <h1 className="font-serif text-[44px] sm:text-[58px] lg:text-[66px] xl:text-[74px] font-medium tracking-[-0.02em] text-[#F5F1EA] leading-[1.03]">
-                Your Academic
-                <br />
-                Future in
-                <br />
-                <span className="italic text-[#36A9F5]">Trusted</span> Hands.
+              {/* Interactive Oversized Serif Headline */}
+              <h1 className="font-serif text-[44px] sm:text-[58px] lg:text-[66px] xl:text-[74px] font-medium tracking-[-0.02em] text-[#F5F1EA] leading-[1.06]">
+                {HERO_HEADLINE_LINES.map((line, lineIdx) => (
+                  <span key={lineIdx} className="block">
+                    {line.map((word, wordIdx) => (
+                      <React.Fragment key={word.text}>
+                        <span
+                          tabIndex={0}
+                          className={`hero-interactive-word ${
+                            word.accent
+                              ? 'hero-interactive-word--accent italic text-[#36A9F5]'
+                              : ''
+                          }`}
+                        >
+                          {word.text}
+                        </span>
+                        {wordIdx < line.length - 1 && ' '}
+                      </React.Fragment>
+                    ))}
+                  </span>
+                ))}
               </h1>
 
               {/* Subtle Curriculum Compatibility Metadata */}
