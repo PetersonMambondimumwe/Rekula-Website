@@ -2,10 +2,19 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { HowItWorksSection } from '../components/HowItWorksSection';
 
-const HERO_HEADLINE_LINES: { text: string; accent?: boolean }[][] = [
-  [{ text: 'Your' }, { text: 'Academic' }],
-  [{ text: 'Future' }, { text: 'in' }],
-  [{ text: 'Trusted', accent: true }, { text: 'Hands.' }],
+const HERO_HEADLINE_LINES: { text: string; accent?: boolean; order: number }[][] = [
+  [
+    { text: 'Your', order: 0 },
+    { text: 'Academic', order: 1 },
+  ],
+  [
+    { text: 'Future', order: 2 },
+    { text: 'in', order: 3 },
+  ],
+  [
+    { text: 'Trusted', accent: true, order: 4 },
+    { text: 'Hands.', order: 5 },
+  ],
 ];
 
 export const HomePage: React.FC = () => {
@@ -65,15 +74,19 @@ export const HomePage: React.FC = () => {
         {/* Hero Two-Column Content Grid */}
         <div className="relative z-20 max-w-[1360px] mx-auto w-full px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-6 items-center">
-            {/* Left Column: Editorial Headline, Supporting Copy & CTAs */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 text-left space-y-7 lg:pr-6"
-            >
+            {/* Left Column: Editorial Headline */}
+            <div className="lg:col-span-6 text-left space-y-7 lg:pr-6">
               {/* Eyebrow */}
-              <div className="flex items-center gap-3.5">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.45,
+                  delay: prefersReducedMotion ? 0 : 0.05,
+                  ease: [0.23, 1, 0.32, 1],
+                }}
+                className="flex items-center gap-3.5"
+              >
                 <span
                   aria-hidden="true"
                   className="w-7 h-px bg-[#36A9F5]/75 shrink-0"
@@ -81,24 +94,41 @@ export const HomePage: React.FC = () => {
                 <span className="text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.22em] text-[#7CC4F8]">
                   ACADEMIC SUPPORT &amp; CONSULTATION
                 </span>
-              </div>
+              </motion.div>
 
-              {/* Interactive Oversized Serif Headline */}
+              {/* Interactive Oversized Serif Headline (Word-by-Word Reveal) */}
               <h1 className="font-serif text-[44px] sm:text-[58px] lg:text-[66px] xl:text-[74px] font-medium tracking-[-0.02em] text-[#F5F1EA] leading-[1.06]">
                 {HERO_HEADLINE_LINES.map((line, lineIdx) => (
                   <span key={lineIdx} className="block">
                     {line.map((word, wordIdx) => (
                       <React.Fragment key={word.text}>
-                        <span
-                          tabIndex={0}
-                          className={`hero-interactive-word ${
-                            word.accent
-                              ? 'hero-interactive-word--accent italic text-[#36A9F5]'
-                              : ''
-                          }`}
+                        <motion.span
+                          initial={
+                            prefersReducedMotion
+                              ? false
+                              : { opacity: 0, y: 26, scale: 0.94 }
+                          }
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          transition={{
+                            duration: 0.55,
+                            delay: prefersReducedMotion
+                              ? 0
+                              : 0.15 + word.order * 0.14,
+                            ease: [0.23, 1, 0.32, 1],
+                          }}
+                          className="inline-block"
                         >
-                          {word.text}
-                        </span>
+                          <span
+                            tabIndex={0}
+                            className={`hero-interactive-word ${
+                              word.accent
+                                ? 'hero-interactive-word--accent italic text-[#36A9F5]'
+                                : ''
+                            }`}
+                          >
+                            {word.text}
+                          </span>
+                        </motion.span>
                         {wordIdx < line.length - 1 && ' '}
                       </React.Fragment>
                     ))}
@@ -107,7 +137,16 @@ export const HomePage: React.FC = () => {
               </h1>
 
               {/* Subtle Curriculum Compatibility Metadata */}
-              <div className="pt-2 flex flex-wrap items-center gap-3 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#8FA1B3]">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  delay: prefersReducedMotion ? 0 : 1.05,
+                  ease: [0.23, 1, 0.32, 1],
+                }}
+                className="pt-2 flex flex-wrap items-center gap-3 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#8FA1B3]"
+              >
                 <span>CAPS</span>
                 <span
                   aria-hidden="true"
@@ -119,8 +158,8 @@ export const HomePage: React.FC = () => {
                   className="w-1 h-1 rounded-full bg-[#36A9F5]/65"
                 />
                 <span>CAMBRIDGE</span>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
 
             {/* Right Column: Graduation Cap Hovering Above Outstretched Hand */}
             <motion.div
