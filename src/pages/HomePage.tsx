@@ -1,11 +1,8 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useApp } from '../context/AppContext';
 import { HowItWorksSection } from '../components/HowItWorksSection';
-import { ArrowRight } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
-  const { openConsultationModal, setActiveTab } = useApp();
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -88,33 +85,6 @@ export const HomePage: React.FC = () => {
                 <br />
                 <span className="italic text-[#36A9F5]">Trusted</span> Hands.
               </h1>
-
-              {/* Clean Sans-Serif Supporting Copy */}
-              <p className="font-sans text-base sm:text-[18px] text-[#AAB6C5] leading-[1.6] max-w-md">
-                Personalised support. Proven results.
-                <br className="hidden sm:inline" /> A brighter future.
-              </p>
-
-              {/* Primary & Secondary Pill CTAs */}
-              <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => openConsultationModal()}
-                  className="group rounded-full bg-[#36A9F5] hover:bg-[#4BB4F7] text-[#050D18] px-7 py-3.5 text-xs font-sans font-semibold uppercase tracking-[0.14em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] shadow-[0_14px_34px_-12px_rgba(54,169,245,0.5)] active:scale-[0.98] inline-flex items-center justify-center gap-2.5 cursor-pointer"
-                >
-                  <span>REQUEST CONSULTATION</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('services')}
-                  className="group rounded-full border border-[#36A9F5]/45 hover:border-[#36A9F5] bg-[#0B192B]/45 hover:bg-[#10243D]/75 text-[#F5F1EA] px-7 py-3.5 text-xs font-sans font-medium uppercase tracking-[0.14em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] inline-flex items-center justify-center gap-2.5 cursor-pointer"
-                >
-                  <span>EXPLORE SERVICES</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#36A9F5] transition-transform duration-300 group-hover:translate-x-0.5" />
-                </button>
-              </div>
 
               {/* Subtle Curriculum Compatibility Metadata */}
               <div className="pt-2 flex flex-wrap items-center gap-3 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#8FA1B3]">
